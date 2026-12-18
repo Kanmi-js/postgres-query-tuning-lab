@@ -1,0 +1,28 @@
+    city    |  status   | deliveries | fees_usd | delay_events | avg_delay_minutes 
+------------+-----------+------------+----------+--------------+-------------------
+ Cairo      | delivered |       1713 | 19897.70 |          461 |             24.88
+ Ibadan     | delivered |       1668 | 19310.03 |          429 |             24.82
+ Kigali     | delivered |       1655 | 19302.31 |          437 |             24.65
+ Lagos      | delivered |       1649 | 19292.43 |          408 |             25.35
+ Nairobi    | delivered |       1637 | 18938.56 |          386 |             25.04
+ Cape Town  | delivered |       1652 | 18864.29 |          405 |             24.22
+ Dakar      | delivered |       1633 | 18705.42 |          397 |             24.37
+ Casablanca | delivered |       1639 | 18586.62 |          406 |             24.48
+ Lusaka     | delivered |       1646 | 18516.77 |          411 |             23.97
+ Accra      | delivered |       1581 | 18331.90 |          390 |             25.54
+ Abuja      | delivered |       1581 | 18229.80 |          403 |             24.29
+ Kampala    | delivered |       1600 | 18215.91 |          377 |             24.57
+ Nairobi    | refunded  |        180 |  2128.29 |           41 |             22.17
+ Lusaka     | refunded  |        178 |  2018.05 |           50 |             24.76
+ Cape Town  | refunded  |        181 |  1989.96 |           41 |             27.93
+ Ibadan     | refunded  |        165 |  1935.36 |           35 |             24.74
+ Casablanca | refunded  |        156 |  1909.41 |           39 |             22.03
+ Kampala    | refunded  |        169 |  1908.82 |           42 |             23.21
+ Lagos      | refunded  |        168 |  1892.65 |           57 |             22.77
+ Accra      | refunded  |        162 |  1850.70 |           30 |             27.07
+ Abuja      | refunded  |        163 |  1848.60 |           37 |             22.22
+ Cairo      | refunded  |        168 |  1814.71 |           38 |             25.82
+ Kigali     | refunded  |        165 |  1814.53 |           39 |             25.46
+ Dakar      | refunded  |        157 |  1689.10 |           47 |             27.38
+(24 rows)
+

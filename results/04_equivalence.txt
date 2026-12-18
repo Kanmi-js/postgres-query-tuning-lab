@@ -1,0 +1,5 @@
+ only_in_original | only_in_tuned | original_rows 
+------------------+---------------+---------------
+                0 |             0 |            24
+(1 row)
+

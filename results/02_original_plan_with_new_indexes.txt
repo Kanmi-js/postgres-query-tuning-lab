@@ -1,0 +1,50 @@
+                                                                                                               QUERY PLAN                                                                                                                
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=20585.28..20585.40 rows=48 width=120) (actual time=89.933..90.079 rows=24 loops=1)
+   Sort Key: (round(((sum(d.fee_cents))::numeric / 100.0), 2)) DESC, c.name
+   Sort Method: quicksort  Memory: 26kB
+   Buffers: shared hit=132891
+   ->  GroupAggregate  (cost=8698.17..20583.94 rows=48 width=120) (actual time=35.376..89.995 rows=24 loops=1)
+         Group Key: c.name, d.status
+         Buffers: shared hit=132888
+         ->  Gather Merge  (cost=8698.17..8848.27 rows=1317 width=28) (actual time=30.490..36.371 rows=21666 loops=1)
+               Workers Planned: 1
+               Workers Launched: 1
+               Buffers: shared hit=2890
+               ->  Sort  (cost=7698.16..7700.10 rows=775 width=28) (actual time=28.309..30.383 rows=10833 loops=2)
+                     Sort Key: c.name, d.status
+                     Sort Method: quicksort  Memory: 1033kB
+                     Buffers: shared hit=2890
+                     Worker 0:  Sort Method: quicksort  Memory: 934kB
+                     ->  Hash Join  (cost=1.27..7660.97 rows=775 width=28) (actual time=0.103..25.095 rows=10833 loops=2)
+                           Hash Cond: (d.city_id = c.city_id)
+                           Buffers: shared hit=2853
+                           ->  Parallel Seq Scan on deliveries d  (cost=0.00..7656.94 rows=775 width=25) (actual time=0.029..23.546 rows=10833 loops=2)
+                                 Filter: ((status = ANY ('{delivered,refunded}'::text[])) AND (date((placed_at AT TIME ZONE 'UTC'::text)) >= '2026-06-01'::date) AND (date((placed_at AT TIME ZONE 'UTC'::text)) <= '2026-06-30'::date))
+                                 Rows Removed by Filter: 139167
+                                 Buffers: shared hit=2804
+                           ->  Hash  (cost=1.12..1.12 rows=12 width=11) (actual time=0.017..0.019 rows=12 loops=2)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                 Buffers: shared hit=2
+                                 ->  Seq Scan on cities c  (cost=0.00..1.12 rows=12 width=11) (actual time=0.007..0.008 rows=12 loops=2)
+                                       Buffers: shared hit=2
+         SubPlan 1
+           ->  Aggregate  (cost=4.44..4.45 rows=1 width=8) (actual time=0.001..0.001 rows=1 loops=21666)
+                 Buffers: shared hit=64999
+                 ->  Index Only Scan using idx_courier_events_delay on courier_events e  (cost=0.42..4.44 rows=1 width=0) (actual time=0.001..0.001 rows=0 loops=21666)
+                       Index Cond: (delivery_id = d.delivery_id)
+                       Heap Fetches: 0
+                       Buffers: shared hit=64999
+         SubPlan 2
+           ->  Aggregate  (cost=4.44..4.45 rows=1 width=8) (actual time=0.001..0.001 rows=1 loops=21666)
+                 Buffers: shared hit=64999
+                 ->  Index Only Scan using idx_courier_events_delay on courier_events e_1  (cost=0.42..4.44 rows=1 width=4) (actual time=0.001..0.001 rows=0 loops=21666)
+                       Index Cond: (delivery_id = d.delivery_id)
+                       Heap Fetches: 0
+                       Buffers: shared hit=64999
+ Planning:
+   Buffers: shared hit=348
+ Planning Time: 0.862 ms
+ Execution Time: 90.253 ms
+(46 rows)
+

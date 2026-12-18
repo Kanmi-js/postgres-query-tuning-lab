@@ -1,0 +1,38 @@
+                                                                                                             QUERY PLAN                                                                                                             
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=97815.85..97815.97 rows=48 width=120) (actual time=45.294..45.298 rows=24 loops=1)
+   Sort Key: (round(((sum(d.fee_cents))::numeric / 100.0), 2)) DESC, c.name
+   Sort Method: quicksort  Memory: 26kB
+   Buffers: shared hit=65194
+   ->  HashAggregate  (cost=97813.31..97814.51 rows=48 width=120) (actual time=45.229..45.246 rows=24 loops=1)
+         Group Key: c.name, d.status
+         Batches: 1  Memory Usage: 24kB
+         Buffers: shared hit=65188
+         ->  Nested Loop  (cost=5.01..97490.82 rows=21499 width=36) (actual time=0.063..41.017 rows=21666 loops=1)
+               Buffers: shared hit=65188
+               ->  Nested Loop  (cost=4.86..96974.13 rows=21499 width=33) (actual time=0.047..35.152 rows=21666 loops=1)
+                     Buffers: shared hit=65164
+                     ->  Index Only Scan using idx_deliveries_status_placed_inc on deliveries d  (cost=0.42..1088.58 rows=21499 width=25) (actual time=0.031..2.854 rows=21666 loops=1)
+                           Index Cond: ((status = ANY ('{delivered,refunded}'::text[])) AND (placed_at >= '2026-06-01 01:00:00+01'::timestamp with time zone) AND (placed_at < '2026-07-01 01:00:00+01'::timestamp with time zone))
+                           Heap Fetches: 0
+                           Buffers: shared hit=165
+                     ->  Aggregate  (cost=4.44..4.45 rows=1 width=16) (actual time=0.001..0.001 rows=1 loops=21666)
+                           Buffers: shared hit=64999
+                           ->  Index Only Scan using idx_courier_events_delay on courier_events e  (cost=0.42..4.44 rows=1 width=4) (actual time=0.001..0.001 rows=0 loops=21666)
+                                 Index Cond: (delivery_id = d.delivery_id)
+                                 Heap Fetches: 0
+                                 Buffers: shared hit=64999
+               ->  Memoize  (cost=0.15..0.16 rows=1 width=11) (actual time=0.000..0.000 rows=1 loops=21666)
+                     Cache Key: d.city_id
+                     Cache Mode: logical
+                     Hits: 21654  Misses: 12  Evictions: 0  Overflows: 0  Memory Usage: 2kB
+                     Buffers: shared hit=24
+                     ->  Index Scan using cities_pkey on cities c  (cost=0.14..0.15 rows=1 width=11) (actual time=0.001..0.001 rows=1 loops=12)
+                           Index Cond: (city_id = d.city_id)
+                           Buffers: shared hit=24
+ Planning:
+   Buffers: shared hit=415
+ Planning Time: 0.991 ms
+ Execution Time: 45.402 ms
+(34 rows)
+

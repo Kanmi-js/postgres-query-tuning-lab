@@ -1,0 +1,9 @@
+                                                          List of relations
+ Schema |               Name               | Type  |  Owner   |     Table      | Persistence | Access method |  Size   | Description 
+--------+----------------------------------+-------+----------+----------------+-------------+---------------+---------+-------------
+ public | idx_courier_events_delay         | index | postgres | courier_events | permanent   | btree         | 2328 kB | 
+ public | idx_courier_events_delivery      | index | postgres | courier_events | permanent   | btree         | 12 MB   | 
+ public | idx_deliveries_city              | index | postgres | deliveries     | permanent   | btree         | 1936 kB | 
+ public | idx_deliveries_status_placed_inc | index | postgres | deliveries     | permanent   | btree         | 17 MB   | 
+(4 rows)
+
